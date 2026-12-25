@@ -1,0 +1,15 @@
+rules:
+  - id: notelab.note-privacy
+    languages: [typescript]
+    severity: WARNING
+    message: "В консоль попадает заголовок или текст заметки. Оставьте в журнале только событие без личных данных."
+    metadata:
+      category: security
+      cwe: "CWE-532: Insertion of Sensitive Information into Log File"
+    patterns:
+      - pattern-either:
+          - pattern: console.$METHOD(..., note.body, ...)
+          - pattern: console.$METHOD(..., note.title, ...)
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: '^(log|info|debug|warn|error)$'

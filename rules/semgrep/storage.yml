@@ -1,0 +1,17 @@
+rules:
+  - id: notelab.centralize-storage-writes
+    languages: [typescript]
+    severity: WARNING
+    message: "Для записи заметок вызовите save(notes) из src/storage.ts. Отдельно разрешено сохранять тему по ключу notelab:theme."
+    patterns:
+      - pattern-either:
+          - pattern: localStorage.setItem($KEY, $VALUE)
+          - pattern: window.localStorage.setItem($KEY, $VALUE)
+      - pattern-not: localStorage.setItem("notelab:theme", $VALUE)
+      - pattern-not-inside: |
+          function save(...) {
+            ...
+          }
+    metadata:
+      category: best-practice
+      purpose: "Сохранять заметки через общую функцию save"
