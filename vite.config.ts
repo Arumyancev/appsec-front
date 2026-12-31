@@ -22,6 +22,7 @@ export default defineConfig({
     port: 4173,
     strictPort: true,
     headers: {
+      "X-Content-Type-Options": "nosniff",
       [process.env.CSP_REPORT_ONLY === "1"
         ? "Content-Security-Policy-Report-Only"
         : "Content-Security-Policy"]: csp,
