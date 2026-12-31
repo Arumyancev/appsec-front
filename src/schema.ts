@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ru } from "zod/locales";
-z.config(ru());
+// Keep validation compatible with CSP without dynamic code generation.
+z.config({ ...ru(), jitless: true });
 export const fields = z.strictObject({
   title: z
     .string()
