@@ -6,10 +6,13 @@ rules:
     metadata:
       category: security
       cwe: "CWE-532: Insertion of Sensitive Information into Log File"
-    patterns:
-      - pattern-either:
-          - pattern: console.$METHOD(..., note.body, ...)
-          - pattern: console.$METHOD(..., note.title, ...)
-      - metavariable-regex:
-          metavariable: $METHOD
-          regex: '^(log|info|debug|warn|error)$'
+    mode: taint
+    pattern-sources:
+      - pattern: note.body
+      - pattern: note.title
+    pattern-sinks:
+      - patterns:
+          - pattern: console.$METHOD(...)
+          - metavariable-regex:
+              metavariable: $METHOD
+              regex: '^(log|info|debug|warn|error)$'
